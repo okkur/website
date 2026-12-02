@@ -8,6 +8,33 @@ title = "Installation"
   sticky = true
 +++
 
+### Prerequisites
+
+- **Hugo** `>= 0.141.0`
+- **Dart Sass** (`sass` executable on `PATH`): Syna templates `assets/styles/index.scss` per site (using `.Site.Params.colors`) and compiles it with `css.Sass`. Because Hugo `0.170.0+` removed the `extended` edition and bundled LibSass, native Dart Sass must be installed alongside Hugo:
+
+```bash
+# Arch Linux
+sudo pacman -S dart-sass
+
+# macOS (Homebrew)
+brew install sass/sass/sass
+
+# Linux (Snap)
+sudo snap install dart-sass
+
+# Windows (Chocolatey)
+choco install sass
+```
+
+Verify that Hugo detects Dart Sass:
+
+```bash
+hugo env | grep dart-sass
+```
+
+_See [Hugo's Dart Sass documentation](https://gohugo.io/functions/css/sass/#dart-sass) for additional installation methods._
+
 ### Adding Syna to your site
 
 You can use Syna by adding it as a submodule to your website repository and pointing the submodule to the latest release.
@@ -17,7 +44,7 @@ This way whenever you want to update the theme you can just pull the updates and
 git submodule init # If you haven't initialized before
 git submodule add https://git.okkur.org/syna themes/syna
 cd themes/syna
-git checkout v0.17 # Latest release as of now is v0.17.4
+git checkout v0.18.0 # Latest release as of now is v0.18.0
 ```
 
 _You can visit [Hugo's documentation](https://gohugo.io/themes/installing-and-using-themes/) on installing themes for more information._

@@ -16,7 +16,7 @@ make dep
 make dev # Or make build for production build
 ```
 
-*Prerequisites: node and yarn need to be installed on your system.*
+*Prerequisites: Hugo (`>= 0.141.0`), Node, and Yarn need to be installed on your system. Running `yarn install` / `make dep` installs `sass-embedded` automatically for `yarn build-hugo` and `yarn watch-hugo`; if you invoke `hugo` directly outside those scripts on Hugo `>= 0.170.0`, install `dart-sass` (`sass`) on your `PATH`.*
 
 ### Styles
 
@@ -36,6 +36,13 @@ If you want to add FontAwesome Pro to the theme, the following recipe may be hel
 - Set `fontawesome.pro` in your `config.toml` file to `true`.
 
 After these steps, FontAwesome Pro will be loaded in every page of your website.
+
+To load only specific FontAwesome style subsets (or a custom subsetted FontAwesome package placed in `static/fonts` and `assets/styles/fontawesome`), configure `fontawesome.subsets` in your `config.toml`:
+
+```toml
+[params.fontawesome]
+  subsets = ["solid", "brands"] # List of used subsets such as ["brands", "regular", "solid", "light", "duotone"]
+```
 
 [^1]: Note that the mentioned directory in your website's root directory. If the directory doesn't exist, create it in that path.
 

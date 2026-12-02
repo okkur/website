@@ -18,4 +18,4 @@ Acceptable config types are `meta`, `icon`, `css` and `js`. Each config can cont
 
 This example adds [Bootstrap color scheme](https://bootswatch.com/4/united/bootstrap.min.css) (`link`) to the page.
 
-You can use this fragment to add custom scripts for different pages, or different sections or all of the pages together (through the [`_global`](/docs/fragments/#global-fragments) directories).
+You can use this fragment to add custom scripts for different pages, or different sections or all of the pages together (through the [`_global`](/syna/docs/fragments/#global-fragments) directories).
