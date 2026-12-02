@@ -61,7 +61,7 @@ lastmod = ["lastmod", ":git", "date"]
 
 [[menu.main]]
   url = "/sustain/"
-  name = "Sponsor & Sustain"
+  name = "Sustain & Donate"
   weight = 40
 
 [[menu.main]]

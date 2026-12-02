@@ -17,7 +17,7 @@ subtitle = ""
 **Website provided by:**  
 Okkur Labs gGmbH
 
-Hauptstrasse 15  
+Hauptstr. 15  
 85716 Unterschleissheim  
 Germany
 
