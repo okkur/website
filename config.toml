@@ -6,7 +6,7 @@ title = "Sustainable Open Source"
 theme = "syna"
 version = "0.2.0"
 enableGitInfo = true
-disableKinds = ["RSS", "taxonomy"]
+disableKinds = ["RSS", "taxonomy", "term"]
 
 [outputs]
   home = ["HTML", "JSON"]
@@ -50,12 +50,12 @@ lastmod = ["lastmod", ":git", "date"]
   weight = 10
 
 [[menu.main]]
-  url = "#txtdirect"
+  url = "/#txtdirect"
   name = "TXTDirect"
   weight = 20
 
 [[menu.main]]
-  url = "#resumic"
+  url = "/#resumic"
   name = "Resumic"
   weight = 30
 
