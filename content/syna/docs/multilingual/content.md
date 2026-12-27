@@ -10,9 +10,7 @@ title = "MultiLingual Mode"
 
 <div class="alert alert-primary" role="alert">
 {{% md %}}
-Syna supports creating Multilingual websites since v0.16.1. The implementation
-currently supports specifying languages on a per file basis such as
-`page[.language code].md` future.
+Syna supports creating Multilingual websites using both Hugo's **[Translation by filename](https://gohugo.io/content-management/multilingual/#translation-by-filename)** (`page.<lang>.md`) and **[Translation by content directory](https://gohugo.io/content-management/multilingual/#translation-by-content-directory)** (`contentDir = "content/<lang>"`), including fragment, subitem, and image fallthrough from the default language.
 {{% /md %}}
 </div>
 
@@ -31,12 +29,12 @@ For more information on Hugo's Multilingual mode, please refer to [their documen
 
 ### Multilingual website using Syna
 
-Please read the documentation provided by [Hugo](https://gohugo.io/content-management/multilingual/). Please keep in mind that in order to make the configuration work with Syna, you have to: 
+Please read the documentation provided by [Hugo](https://gohugo.io/content-management/multilingual/). Both content organization modes work with Syna:
 
-- Add `DefaultContentLanguage` value to `params` section of your website's configuration file
-- Use [translation by filename](https://gohugo.io/content-management/multilingual/#translation-by-filename) only
+- **Translation by filename** (`page.<lang>.md` alongside `page.md` in `content/`)
+- **Translation by content directory** (`languages.<lang>.contentDir = "content/<lang>"`)
 
-Due to how we implement pages, we need these limitations to support multilingual mode.
+Optionally set `DefaultContentLanguage` in `[params]` if you want to override Hugo's `defaultContentLanguage` for fragment fallback.
 
 ### Example
 
@@ -61,7 +59,7 @@ DefaultContentLanguage = "en"
   ...
 ```
 
-The `label` parameter (`languageName` in Hugo versions prior to `v0.158.0`) is
+The `label` parameter is
 used as text on the language switcher buttons in the navbar. If omitted, the
 language code (such as `en` or `fr`) is displayed instead.
 
@@ -87,10 +85,25 @@ each translated page you get `example.com/[page]` and `example.com/fr/[page]`.
 
 <div class="alert alert-primary" role="alert">
 {{% md %}}
-Syna can generate pages for both approaches of content management that Hugo
-supports but currently we only support the "**[Translation by filename](https://gohugo.io/content-management/multilingual/#translation-by-filename)**"
-approach. We hope to add support for "[Translation by content directory](https://gohugo.io/content-management/multilingual/#translation-by-content-directory)"
-in the future.
+#### Translation by content directory
+
+You can also configure separate `contentDir` directories per language:
+
+```toml
+defaultContentLanguage = "en"
+
+[languages]
+  [languages.en]
+    label = "English"
+    contentDir = "content/en"
+    weight = 1
+  [languages.fr]
+    label = "Français"
+    contentDir = "content/fr"
+    weight = 2
+```
+
+When a translated page in `content/fr/` omits shared fragments, `_global` overrides, subitems, or page/fragment images, Syna automatically falls back to the corresponding directory in the default language `contentDir`. Give translations the same logical path and use `url` or `slug` to translate URLs (Hugo v0.173+ deprecated `translationKey`).
 {{% /md %}}
 </div>
 

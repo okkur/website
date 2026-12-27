@@ -17,9 +17,22 @@ Extra files can be provided for background, logo and particles effect configurat
 
 #### [hero]/config.json
 
-If `particles` variable is set to true, a default configuration for the `particles-js` library
+If `particles` variable is set to `true`, a default configuration for [tsParticles](https://particles.js.org) (`@tsparticles/slim` v3)
 will be used. You can customize this configuration by providing a `config.json` file
 inside the hero fragment's directory.
+
+By default, Syna enables CPU and battery optimizations (`pauseOnOutsideViewport: true`, `pauseOnBlur: true`,
+`fpsLimit: 60`, area-proportional density scaling, and static single-frame rendering when `prefers-reduced-motion: reduce` is active),
+which can be overridden per hero in `config.json`.
+
+**Backwards Compatibility (`particles.js` → `tsParticles`):** Upgrading is non-breaking. Existing `particles.js` v2 `config.json` files (using legacy keys such as `line_linked`, `value_area`, `onhover`, `onclick`, `particles_nb`, `out_mode`, `retina_detect`, or `anim`) continue to work unchanged, automatically gain the CPU/battery optimizations above, and can be migrated incrementally to modern tsParticles v3 options at your own pace. Legacy `window.particlesJS`, `window.pJSDom`, and `.particles-js-canvas-el` hooks are also preserved.
+
+Modern `config.json` capabilities include:
+- `responsive` breakpoints (e.g. lower `fpsLimit` or particle `number.value` on mobile widths)
+- Hover `parallax` (`interactivity.events.onHover.parallax`)
+- Shapes: `circle`, `square` / `edge`, `triangle`, `polygon`, `star`, `line`, `image`, and `emoji`
+- Interaction modes: `grab`, `bubble`, `repulse`, `push`, `remove`, `connect`, `attract`, `bounce`, and `slow`
+- Visual effects: `rotate`, `life`, `themes`, and color/opacity/size animations
 
 ### Variables
 
@@ -33,7 +46,15 @@ If set to `true` and `asset` is not set, title will be the same as page title.
 *type: boolean*  
 *default: false*
 
-If set to `true`, Particles.js would be added to the page and displayed in the Hero fragment. 
+If set to `true`, tsParticles (`@tsparticles/slim`) is loaded on the page and rendered in the Hero fragment.
+
+#### parallax
+*type: boolean or number*  
+*default: `false`*
+
+If set to `true` alongside `header`, fixes the background image to the viewport (`background-attachment: fixed`) to create a parallax scrolling effect. You can also pass a numeric scroll-speed percentage (`0`–`100+`) as `parallax` or `[header] parallax`—see [Global Variables (`parallax`)]({{< ref "global-variables" >}}#parallax).
+
+**Note:** Because fixed backgrounds scale to cover the full browser viewport rather than just the hero banner, images with a standard landscape aspect ratio (such as `16:9` or `3:2`) and visual detail distributed vertically work best. Very wide panoramic banners may appear zoomed in or cropped.
 
 #### minHeight
 *type: string*  
@@ -46,6 +67,8 @@ Sets minimum height of hero fragment.
 *type: [asset object]({{< ref "global-variables" >}}#asset)*
 
 Background image of the Hero fragment.
+
+**Tip:** To keep hero titles and buttons readable over busy photography, use a **duotone image** or **tinted overlay** matched to your fragment's `background` (`light` vs. `dark`). See [Header & Background Image Readability]({{< ref "styling" >}}#header--background-image-readability) for recommendations.
 
 #### asset
 *type: [asset object]({{< ref "global-variables" >}}#asset)*

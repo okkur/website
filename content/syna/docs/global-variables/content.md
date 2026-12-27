@@ -81,6 +81,11 @@ Icon class powered by FontAwesome such as `fab fab-github`.
 
 Action/clickable URL of the image or the icon.
 
+##### asset.url_ref
+*type: string*
+
+Hugo `relref` target page (for example `"docs/guide"` or `"about#section"`) resolved at build time as an alternative to `asset.url`. Fails the build if the target page does not exist.
+
 ##### asset.target
 *type: string*
 
@@ -91,14 +96,36 @@ Optional HTML link `target` attribute when `asset.url` is set (for example `"_bl
 
 If `asset.image` is set, `text` will be used as alternative text (alt-text) of the image.
 
-#### disable
+##### asset.use_as_background
+*type: boolean*
+
+When `true` (and `asset.image` is set), uses the image as the fragment's background instead of rendering it as foreground media.
+
+#### background_asset
+*type: asset object*
+
+Optional background image configuration for any fragment (useful when `[asset]` is already used for foreground media). Supports `image` (with [image fallthrough]({{< ref "image-fallthrough" >}})) and `parallax`.
+
+#### parallax
+*type: boolean or number*
+
+Can be set inside `[background_asset]` / `[asset]` or at the fragment top level when a background image is configured:
+- `true`: fixed-attachment background (`background-attachment: fixed`).
+- `0`–`100+`: scroll-speed percentage (`0` keeps the background stationary, `50` scrolls at half speed, `100` scrolls normally, and values `> 100` scroll faster than the page).
+
+#### disabled
 *type: boolean*
 
 If set to `true`, Syna will not register the fragment. This is useful for drafting fragments.
 
-**NOTE:** `disable` doesn't register the fragment at all. This means you can not remove a global fragment in a specific page by a duplicate disabled fragment. In order to hide a global fragment in a page, use [`hide`](#hide).
+**NOTE:** `disabled` doesn't register the fragment at all. This means you cannot remove a global fragment in a specific page by a duplicate disabled fragment. In order to hide a global fragment in a page, use [`hide`](#hide).
 
 #### hide
 *type: boolean*
 
 If set to `true`, Syna will not call the fragment and will hide it. Useful for hiding a global fragment in the page. For more information, please checkout [global fragments]({{< ref "syna/docs/fragments">}}/#global-fragments).
+
+#### disable_js
+*type: boolean*
+
+If set to `true` in site `[params]` or in a page's front matter, Syna suppresses all theme, fragment, `config`, and analytics `<script>` tags on the affected pages.

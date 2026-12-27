@@ -71,8 +71,9 @@ content
 - `_index.md`: This file is the same as `my-page/index.md` in the single layout but it **cannot** be a fragment
 - `_index` directory: For list pages, fragments are located in this directory
     - `index.md`: This file should be a headless page. If not, Hugo would render the page. You can use this file as fragment.
+    - If a section has no `_index` fragments (and no global `list` fragment), Syna automatically renders a default `list` fragment (`weight = 100`) for that section.
 
-[Global fragments](#global-fragments) such as nav and footer and copyright can be located in the `content/_global` directory.
+[Global fragments](#global-fragments) such as `nav`, `footer`, `copyright`, and `cookie` can be located in the `content/_global` directory.
 Fragments located in this directory would appear in every page unless there's another fragment with the same name closer to the page.
 
 #### Global Fragments
@@ -89,19 +90,19 @@ In order to hide a global fragment in a specific page or section, you can use th
 Aside from the `content/_global/` directory, you can create `_global/` directory in any section's directory (`content/[section]/_global/`).
 Each section can have global fragments and if there are multiple fragments with the same name, the fragment closest to the page would override the others.
 
-##### Disabling a global fragment in specific pages/sections
+##### Hiding a global fragment in specific pages/sections
 
 As global fragments are displayed in all child pages, you might want to
-disable them in some of those pages or specific sections. You can do so by
-duplicating that fragment in the page you want and disable it there.
+hide them in some of those pages or specific sections. You can do so by
+duplicating that fragment in the page you want and setting `hide = true` there.
 
-For example if you have `/content/_global/nav.md` and want to disable it in your
+For example if you have `/content/_global/nav.md` and want to hide it in your
 blog, create `/content/blog/_global/nav.md` with following configuration:
 
 ```
 +++
 fragment = "nav"
-disabled = true
+hide = true
 +++
 ```
 
@@ -117,7 +118,7 @@ If this path doesn't exist yet, you can create it beforehand.
 
 #### Fragments with subitems
 
-For image bundling or subitems in fragments such as `member` or `items` a subdirectory should be used.  
+For image bundling or subitems in fragments such as `member`, `items`, or `carousel` a subdirectory should be used.  
 
 - **content/my-page/index.md** *defines the page and a few attributes such as page title*  
 - **content/my-page/member.md** *content file for a fragment specified as attribute `fragment = "member"`*  
@@ -135,11 +136,13 @@ Hugo does not allow menus to be defined in content files.
 In order to customize menu options for a fragment you need to configure them within your website's `config.toml` file.
 As of right now there are three fragments using menus: 
 
-- **nav**: `menu.prepend`, `menu.main` and `menu.postpend`
-- **footer**: `menu.footer` and `menu.footer_social`
-- **copyright**: `menu.copyright_footer`
+- **nav**: `menu.prepend`, `menu.main` (or custom `menu`), and `menu.postpend`
+- **footer**: `menu.footer` (or custom `menu`) and `menu.footer_social` (or custom `social_menu`)
+- **copyright**: `menu.copyright_footer` (or custom `menu`)
 
-*Whenever Hugo allows for resource menus or when we figure out a way to have menu features with frontmatter arrays this would change and menus would be configurable with resource variables like everything else. The change would be breaking. So when updating the theme please read the [CHANGELOG](https://github.com/okkur/syna/blob/master/CHANGELOG.md) and check for breaking changes.*
+Multiple `nav`, `footer`, and `copyright` fragments can be placed on the same page using distinct filenames and `menu` / `social_menu` names; multiple `sticky = true` navbars stack vertically in DOM order.
+
+*Whenever Hugo allows for resource menus or when we figure out a way to have menu features with frontmatter arrays this would change and menus would be configurable with resource variables like everything else. The change would be breaking. So when updating the theme please read the [CHANGELOG](https://syna.okkur.org/releases) and check for breaking changes.*
 
 Furthermore we use two keywords, that can't be used to create pages.
 Both `ìndex` and `global` have a special meaning within the Syna fragment and using them separately might lead to issues.

@@ -10,6 +10,8 @@ title = "Documentation"
 
 ### Variables
 
+> **Deprecated:** The `table` fragment and its `header`/`rows` frontmatter variables are deprecated and will be removed in a future release. Use standard Markdown tables and Syna's inline shortcodes (`button`, `icon`, `hide-on-mobile`, `align`) inside the [`content`]({{< ref "syna/fragments/content" >}}#markdown-tables--shortcodes) or [`item`]({{< ref "syna/fragments/item" >}}) fragments instead.
+
 #### header
 *type: object*
 
@@ -60,6 +62,11 @@ If set, the text or icon values will be ignored and instead a button will appear
 *type: string*
 
 URL of the button if `rows.values.button` or `rows.values.icon` is set.
+
+###### rows.values.url_ref
+*type: string*
+
+Hugo `relref` target page resolved at build time as an alternative to `rows.values.url`.
 
 ###### rows.values.target
 *type: string*

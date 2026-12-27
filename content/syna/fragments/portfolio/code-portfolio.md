@@ -17,6 +17,8 @@ subtitle = "Displaying animals with links and modals"
 #title_align = "left" # Default is center, can be left, right or center
 
 #height = "110px" # Default is auto
+image_fit = "cover" # Default is "contain" (logos/graphics); "cover" keeps full-bleed foreground photos with overlaid badges
+#modal = true # Default is true; set to false to render static unlinked cards
 +++
 ```
 </details>
@@ -29,7 +31,7 @@ subtitle = "Displaying animals with links and modals"
 weight = 10
 title = "First Title"
 subtitle = "Lorem ipsum dolor sit amet, consectetur adipiscing"
-item_url = "#"
+item_url = "#docs"
 #disabled = true
 
 [asset]

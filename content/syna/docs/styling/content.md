@@ -18,7 +18,7 @@ These colors are customized within `config.toml` to fit the Syna theme.
 | primary   | #00838F |
 | secondary | #868e96 |
 | success   | #008f54 |
-| info      | #00838F |
+| info      | #00c9dc |
 | warning   | #fdf314 |
 | danger    | #dc1200 |
 | light     | #f8f9fa |
@@ -38,50 +38,18 @@ These colors are mainly used for backgrounds and button colors.
 By changing the colors, all fragment colors and backgrounds will be changed to the new colors. Links, inline code and other elements will also be changed.  
 These colors can also be overwritten for more details see our [style documentation]({{< ref "development" >}}#styles).
 
-**Important:** These colors define the color scheme that Bootstrap uses. As you update them, be careful to keep the contrast between different colors. Since it's not possible to recognize the contrast of colors within Syna, we rely on the names of colors when setting different text colors for different backgrounds. So if you change the `primary` color to a darker color, text colors will still use the `text-body` class from Bootstrap which is a dark color and may result in unreadable text.
+**Important:** Syna automatically computes WCAG 2.1 contrast foreground tokens (`--syna-on-primary`, `--syna-on-secondary`, etc.) for buttons and contextual elements from `[params.colors]`, and you can override any of them explicitly with `on_<name>` (such as `on_primary = "#ffffff"`). When customizing `primary` or other background colors, keep enough contrast between `background` and text colors (`text-body` / `text-white`).
 
-### PostCSS
+### Header & Background Image Readability
 
-PostCSS is enabled by default and will look for its configuration file when Hugo is building your website. You can add your configuration to `postcss.config.js` at the root of your project. Here are some recommended configurations. Please note that you can combine these configurations and use them together.
+Hero, header, and generic fragment background images (`[background_asset]` or `asset.use_as_background = true` with optional `parallax` scroll speed) sit behind titles, subtitles, and action buttons. High-detail or uneven photos can make text hard to read, especially across different screen sizes where `background-size: cover` crops the image.
 
-#### Removing unused CSS
+- **Choose clean photography:** Start with high-resolution images that have consistent, low-clutter areas behind the text (for example from [Unsplash](https://unsplash.com)).
+- **Use duotone images:** Converting a photo to a two-tone palette (for example using [Duotone by ShapeFactory](https://duotone.shapefactory.co)) keeps visual texture while flattening harsh highlights and shadows. Pair light duotone images with `background = "light"` (dark text) and dark duotone images with `background = "dark"` (light text).
+- **Apply a color overlay:** Darkening or lightening the image with a semi-transparent overlay ensures predictable contrast regardless of the underlying photo. You can bake the overlay into the image file or add one in `assets/styles/custom.css`.
 
-We recommend using `@fullhuman/postcss-purgecss` along PostCSS to remove unused CSS from your website. PurgeCSS will drastically reduce the size of your website. Since we use Bootstrap to develop our built-in fragments, the final CSS bundle is mostly Bootstrap code that goes unused. To remove the unused parts, please run:
+### CSS Minification & Post-Processing
 
-- `npm install @fullhuman/postcss-purgecss` or `yarn add @fullhuman/postcss-purgecss`
-- Add the following code to `<root-directory>/postcss.config.js`:
+Syna uses Hugo's built-in CSS minifier (`resources.Minify`) in production and loads fragment-specific stylesheets (`faq`, `form`, `portfolio`, `modal`, `pricing`, `stripe`, `search`, `toc`, `cookie`, `events-github`, `carousel`, `bitcoin-lightning`, `stats`) conditionally only on pages that use those fragments.
 
-```javascript
-const purgecss = require('@fullhuman/postcss-purgecss')({
-  content: ['./hugo_stats.json'],
-  defaultExtractor: (content) => {
-    let els = JSON.parse(content).htmlElements;
-    return els.tags.concat(els.classes, els.ids, [
-      'active',
-      'show',
-      'in',
-    ]);
-  },
-});
-
-module.exports = {
-  plugins: [
-    ...(process.env.HUGO_ENVIRONMENT === 'production' ? [purgecss] : []),
-  ],
-};
-```
-
-### RTL stylesheet
-
-Syna is created for LTR languages but changing the theme to accommodate RTL languages is quite easy. In order to change the direction of the stylesheet, please run the following command:
-
-- `npm install rtlcss` or `yarn add rtlcss`
-- Add the following code to `<root-directory>/postcss.config.js`:
-
-```javascript
-module.exports = {
-  plugins: [
-    require('rtlcss')()
-  ]
-}
-```
+Built-in `postcss` (`css.PostCSS` / `resources.PostProcess`) integration was removed as a simplification. If you still need custom CSS post-processing (such as PurgeCSS or RTLCSS), you can run PostCSS manually against the built output or override `layouts/partials/head.html` in your site.

@@ -1,25 +1,27 @@
-# Copy from syna/exampleSite/fragments
-This `fragments` directory is a manual copy from `okkur/syna/exampleSite/content/fragments` and should correspond to the latest release.
+# Copy from syna/exampleSite
+This `fragments` and `docs` directories are a manual copy from `okkur/syna/exampleSite/content/` and should correspond to the latest release.
 
 Changes needed:
-* Copy exampleSite/fragments/ -> syna/fragments
-* Copy exampleSite/docs/ -> syna/docs
-* Copy exampleSite/dev/blog/ -> syna/example/blog
+* Copy `exampleSite/content/fragments/` -> `content/syna/fragments/`
+* Copy `exampleSite/content/docs/` -> `content/syna/docs/`
+* Copy supporting files from `exampleSite/` (do **not** overwrite `static/images/logo.svg`):
+  * `exampleSite/assets/js/counter.jsx` -> `assets/js/counter.jsx`
+  * `exampleSite/static/embeds/newsletter.html` -> `static/embeds/newsletter.html`
+  * `exampleSite/layouts/partials/fragments/custom-callout.html` -> `layouts/partials/fragments/custom-callout.html`
+  * Missing demo images in `exampleSite/static/images/` -> `static/images/` (`header.jpg`, `hugegopher.png`, `resource_logo.svg`, `screenshot.png`, `tinygopher.png`)
 
-* Change section for list within `syna/fragments/list-md` to `syna/example/blog`
-* Change section for list within `syna/fragments/code-list-md` to `syna/example/blog`
-* Change section for list within `syna/fragments/list-tiled.md` to `syna/example/blog`
-* Change section for list within `syna/fragments/code-list-tiled.md` to `syna/example/blog`
-* Change section for list within `syna/example/blog/_global/sidebar-list.md` to `syna/example/blog/`
-* Change section for list within `syna/docs/_global/sidebar.md` to `syna/docs`
+* Rewrite section references inside `syna/fragments/` and `syna/docs/`:
+  * `section = "blog"` / `section = "dev/blog"` -> `section = "syna/example/blog"`
+  * `section = "docs"` -> `section = "syna/docs"`
+  * `section = "fragments"` -> `section = "syna/fragments"`
 
-* Change links in `syna/fragments/pricing/plan-2.md` to `syna/*`
-* Change links in `syna/fragments/contact/docs.md` to `syna/*`
-* Change links in `syna/fragments/stripe/docs.md` to `syna/*`
-* Change links in `syna/fragments/nav/docs.md` to `syna/*`
-* Change links in `syna/fragments/config/index.md` to `syna/*`
-* Change links in `syna/fragments/list/docs.md` to `syna/*`
-* Change links in `syna/docs/fragments/content.md` to `syna/*`
-* Change links in `syna/docs/global-variables/content.md` to `syna/*`
+* Prefix `ref` shortcodes, markdown links, and frontmatter URLs pointing to `/docs` or `/fragments` with `syna/` (avoiding double `syna/syna/`)
 
-* Change links in (if needed) `syna/_index/hero/index.md` to `syna/*`
+* Rewrite specific demo references:
+  * `syna/fragments/carousel/carousel/slide-1.md` & `code-carousel.md`: `button_url_ref = "syna/fragments"`
+  * `syna/fragments/carousel/carousel/slide-2.md` & `code-carousel.md`: `button_url_ref = "syna/docs"`
+  * `syna/fragments/carousel/carousel/slide-3.md` & `code-carousel.md`: `button_url_ref = "syna"`
+  * `syna/fragments/cookie/cookie.md` & `code-cookie.md`: `url_ref = "imprint"`
+  * `syna/fragments/list/slot-list-after.md` & `code-list-slots.md`: `url = "/syna/example/blog/"`
+
+* Change links in (if needed) `syna/_index/hero/index.md` to `/syna/*`

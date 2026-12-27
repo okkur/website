@@ -2,17 +2,17 @@
 fragment = "config"
 
 [[config]]
-  type = "css" # Acceptable values are icon, meta, link, css, js. Default is empty. Would not add anything on empty.
-  # block = true # If set to true, would inject the code to the <head> tag. Default is false
-  resource = "https://bootswatch.com/4/united/bootstrap.min.css" # Resource variable can accept a file name (relative to static directory) or a url.
-  # html = "<link rel='stylesheet' href='https://bootswatch.com/4/united/bootstrap.min.css'>" # HTML code injected directly to the page. Default is empty.
+  type = "css" # Acceptable values are icon, meta, css, js. Default is empty. Would not add anything on empty.
+  # block = true # If set to true, injects into <head>. Defaults to true for css/js resources and false for html.
+  resource = "custom-theme.css" # Resource accepts a page-bundle file, assets/ path, static/ path, or a URL.
+  # html = "<link rel='stylesheet' href='/custom-theme.css'>" # HTML code injected directly to the page. Default is empty.
 
 [[config]]
   type = "js"
   # block = true # Default is false
   html = """
   <script>
-    document.getElementsByTagName("body")[0].style.cursor = "url('http://wiki-devel.sugarlabs.org/images/e/e2/Arrow.cur'), auto";
+    document.body.style.cursor = 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27%3E%3Cpolygon points=%272,2 2,20 7,15 11,22 14,20 10,13 17,13%27 fill=%27%23222%27 stroke=%27%23fff%27 stroke-width=%271.5%27/%3E%3C/svg%3E") 2 2, auto';
   </script>
   """
 +++
