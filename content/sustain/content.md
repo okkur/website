@@ -3,6 +3,7 @@ fragment = "content"
 weight = "100"
 
 title = "Sustain"
+heading = "h1"
 title_align = "center"
 subtitle = "Help us sustain our efforts and projects by donating"
 +++

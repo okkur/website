@@ -24,7 +24,7 @@ subtitle = "Flexible vanity links using your own domain"
 [[buttons]]
   text = "Repository"
   url = "https://git.txtdirect.org/txtdirect"
-  color = "outline-secondary"
+  color = "outline-light"
 +++
 
 * Full control over your traffic

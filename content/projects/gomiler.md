@@ -14,7 +14,7 @@ subtitle = "Milestone generation made easy"
 [[buttons]]
   text = "Repository"
   url = "https://git.okkur.org/gomiler"
-  color = "outline-secondary"
+  color = "outline-light"
 +++
 
 * Automate your sprint milestone generation

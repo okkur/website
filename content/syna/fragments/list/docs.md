@@ -107,6 +107,7 @@ When Hugo taxonomies (`categories`, `tags`, or custom `[taxonomies]`) are enable
 - Place `categories` and `tags` in the page's front matter (or `index.md` for leaf bundles) so Hugo indexes them in taxonomies.
 - Customize any taxonomy or term page by adding `content/<taxonomy>/_global/` or `content/<taxonomy>/_index/` fragments (just like regular sections).
 - When `categories` taxonomy pages are enabled, category badges rendered by `list` and `content` automatically link to their corresponding `/categories/<category>/` term page.
+- To disable taxonomy pages completely on Hugo (`0.173+`), list **both** `"taxonomy"` and `"term"` in `disableKinds` (`disableKinds = ["rss", "taxonomy", "term"]`). Setting only `disableKinds = ["rss", "taxonomy"]` disables `/categories/` and `/tags/` index pages while still generating `/categories/<term>/` and `/tags/<term>/` term pages.
 
 ### Slots
 
@@ -115,4 +116,4 @@ The `list` fragment exposes two per-item slots that accept other fragments via `
 - `before-item`: Rendered immediately before each listed `<article>`.
 - `after-item`: Rendered inside each item after its summary (inside the `.collapse` container when `collapsible = true`).
 
-[Global variables](/syna/docs/global-variables) are documented as well and have been omitted from this page.
+[Global variables]({{< ref "../../docs/global-variables" >}}) are documented as well and have been omitted from this page.

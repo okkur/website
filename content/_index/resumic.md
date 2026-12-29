@@ -14,7 +14,7 @@ subtitle = "Your Resume. Your Data."
 [[buttons]]
   text = "Repository"
   url = "https://git.resumic.org/schema"
-  color = "outline-secondary"
+  color = "outline-light"
 +++
 
 * Standardized data schema for your resume/CV based on JSONschema

@@ -14,7 +14,7 @@ subtitle = "Tor/onion websites exposed via your own clearnet domain"
 [[buttons]]
   text = "Repository"
   url = "https://git.okkur.org/torproxy"
-  color = "outline-secondary"
+  color = "outline-light"
 +++
 
 * Clearnet access to tor/onion websites

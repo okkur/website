@@ -11,10 +11,10 @@ menu_title = "Link Title"
 [asset]
   image = "logo.svg"
   text = "Logo Subtext"
-  url = "#"
+  url = "#docs"
 +++
 
-#### Description Title
+## Description Title
 
 Project description such as:
 Open source theme for your next project

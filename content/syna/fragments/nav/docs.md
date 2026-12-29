@@ -46,7 +46,7 @@ Use one instance of this fragment per page. Running more might lead to unexpecte
 
 ### Multilingual
 
-When [Multilingual Mode]({{< ref "syna/docs/multilingual" >}}) is enabled, the `nav` fragment automatically displays language switcher buttons for available translations of the current page (excluding the active language), keeping visitors on the corresponding translated page when switching languages. No language switcher buttons are shown on pages without translations.
+When [Multilingual Mode]({{< ref "../../docs/multilingual" >}}) is enabled, the `nav` fragment automatically displays language switcher buttons for available translations of the current page (excluding the active language), keeping visitors on the corresponding translated page when switching languages. No language switcher buttons are shown on pages without translations.
 
 Button text uses each language's configured `label`, falling back to the language code (such as `en` or `fr`) when unset.
 
@@ -123,14 +123,14 @@ content/blog/article-1 # level 2, shown
 *accepted values: primary, secondary, white, light, dark, warning, success, danger, info, transparent*
 
 #### asset
-*type: [asset object]({{< ref "global-variables" >}}#asset)*
+*type: [asset object]({{< ref "../../docs/global-variables" >}}#asset)*
 
 Asset will be shown as a clickable logo directing to the main page.
 
 #### repo_button
 *type: object*
 
-Enable a button on the top right navbar. Usually used to link to your repository such as Github or Gitlab.  
+Enable a button on the top right navbar. Usually used to link to your repository such as GitHub or GitLab.  
 The icon can be customized via `repo_button.icon`.
 
 ##### repo_button.url
@@ -209,4 +209,4 @@ Its actual value must be one of the styles defined by **Font Awesome**. For exam
 
 Multiple `nav` fragments can be placed on the same page with distinct `menu` names. Multiple `sticky = true` navbars stack vertically in DOM order.
 
-[Global variables]({{< ref "global-variables" >}}) are documented as well and have been omitted from this page.
+[Global variables]({{< ref "../../docs/global-variables" >}}) are documented as well and have been omitted from this page.

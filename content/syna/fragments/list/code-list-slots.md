@@ -41,7 +41,7 @@ background = "secondary"
 
 [[buttons]]
   text = "View All Posts"
-  url = "/syna/example/blog/"
+  url = "#list"
   color = "primary"
 +++
 ```
