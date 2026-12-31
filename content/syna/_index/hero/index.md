@@ -8,7 +8,7 @@ particles = true
 
 title = "Syna Theme"
 
-[header]
+[background_asset]
   image = "header.jpg"
 
 [asset]

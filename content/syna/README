@@ -21,7 +21,6 @@ Changes needed:
   * `syna/fragments/carousel/carousel/slide-1.md` & `code-carousel.md`: `button_url_ref = "syna/fragments"`
   * `syna/fragments/carousel/carousel/slide-2.md` & `code-carousel.md`: `button_url_ref = "syna/docs"`
   * `syna/fragments/carousel/carousel/slide-3.md` & `code-carousel.md`: `button_url_ref = "syna"`
-  * `syna/fragments/cookie/cookie.md` & `code-cookie.md`: `url_ref = "imprint"`
   * `syna/fragments/list/slot-list-after.md` & `code-list-slots.md`: `url = "/syna/example/blog/"`
 
 * Change links in (if needed) `syna/_index/hero/index.md` to `/syna/*`

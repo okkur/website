@@ -7,7 +7,7 @@ particles = false
 
 subtitle = "Further projects"
 
-[header]
+[background_asset]
   image = "header.jpg"
 
 [asset]

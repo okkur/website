@@ -8,7 +8,7 @@ particles = false
 title = "Okkur Labs"
 subtitle = "Sustainable Open Source"
 
-[header]
+[background_asset]
   image = "header_duo_dark.png"
 
 [asset]
