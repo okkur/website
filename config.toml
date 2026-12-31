@@ -38,11 +38,11 @@ lastmod = ["lastmod", ":git", "date"]
     favicon_ico_sizes = "16x16 32x32 48x48"
     favicon_svg = "favicon.svg"
 
-  # Piwik tracking
-  [params.analytics.piwik]
-    url = "https://stats.okkur.net"
-    id = "14"
-    domain = "about.okkur.org" # Track subdomains via "*.example.com"
+  # Piwik tracking (disabled for now)
+  #[params.analytics.piwik]
+  #  url = "https://stats.okkur.net"
+  #  id = "14"
+  #  domain = "about.okkur.org" # Track subdomains via "*.example.com"
 
 [[menu.main]]
   url = "/syna"
